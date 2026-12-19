@@ -1,1 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vulnerable vs Secure | Web Security Demo</title>
+  <meta name="description" content="Portfolio project by FARES M. K. GHANEM: a FastAPI app built twice, once vulnerable and once hardened.">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #0f1419; color: #e8eaed; line-height: 1.6; }
+    header { padding: 48px 24px; text-align: center; background: linear-gradient(135deg, #1e7a46, #0f1419); }
+    header h1 { margin: 0 0 8px; font-size: 32px; }
+    header p { margin: 0; color: #b8c4bd; }
+    main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+    h2 { margin-top: 40px; border-bottom: 1px solid #2a3340; padding-bottom: 8px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background: #1a222c; border-radius: 10px; padding: 16px; }
+    .card.bad { border-left: 4px solid #c0392b; }
+    .card.good { border-left: 4px solid #27ae60; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #2a3340; vertical-align: top; }
+    th { color: #8fd3a9; }
+    code { background: #0b0f14; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+    .note { background: #2b1f12; border: 1px solid #6b4a1f; border-radius: 8px; padding: 12px 16px; margin-top: 24px; }
+    footer { text-align: center; padding: 24px; color: #7d8a96; font-size: 14px; border-top: 1px solid #2a3340; }
+    a { color: #8fd3a9; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Vulnerable vs Secure</h1>
+    <p>A web security demo built with Python, FastAPI, SQLite, HTML, CSS and JavaScript</p>
+  </header>
 
+  <main>
+    <h2>About the project</h2>
+    <p>The same small app is built twice. The first version is intentionally vulnerable so each attack can be shown on a local machine. The second version fixes every issue. The full source code and step by step write-up are on GitHub.</p>
+    <p><a href="cyber-demo-project.zip" download>Download the full project source code (zip)</a></p>
+
+    <div class="grid">
+      <div class="card bad"><h3>Vulnerable version</h3><p>String-built SQL, unescaped HTML output, no CSRF protection, plain-text passwords, forgeable cookie.</p></div>
+      <div class="card good"><h3>Secure version</h3><p>Parameterized queries, safe DOM rendering, CSRF tokens, bcrypt hashing, signed HttpOnly cookies, CSP headers.</p></div>
+    </div>
+
+    <h2>Vulnerabilities and fixes</h2>
+    <table>
+      <thead><tr><th>Issue</th><th>What goes wrong</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>SQL Injection</td><td>Login query is built by joining strings, so input changes the query logic.</td><td>Parameterized queries, input validation, generic errors.</td></tr>
+        <tr><td>Stored XSS</td><td>Comments are rendered with <code>innerHTML</code> and run as code in the browser.</td><td><code>textContent</code> rendering, length limits, Content-Security-Policy.</td></tr>
+        <tr><td>CSRF</td><td>A cross-site form can change a logged-in user's email.</td><td>Per-session CSRF token and <code>SameSite=Strict</code> cookie.</td></tr>
+        <tr><td>Weak password storage</td><td>Passwords are stored in plain text.</td><td>bcrypt hashing.</td></tr>
+        <tr><td>Weak session</td><td>The cookie is just the username and is readable by JavaScript.</td><td>Signed token, <code>HttpOnly</code>, <code>SameSite</code>, expiry.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note"><strong>Why there is no live demo:</strong> the vulnerable app is intentionally insecure, so it is only run on a local machine and is never deployed online. This page is a static showcase of the project.</div>
+  </main>
+
+  <footer>
+    Prepared by FARES M. K. GHANEM &middot; Copyright &copy; 2026. All rights reserved.
+  </footer>
+</body>
+</html>
