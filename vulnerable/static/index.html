@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VULNERABLE demo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="theme-vulnerable">
+  <header class="banner">
+    <div class="wrap">
+      <h1>
+        <!-- warning triangle icon (from Lucide) -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/>
+        </svg>
+        VULNERABLE demo
+      </h1>
+      <p>This app is broken on purpose. Run it on localhost only.</p>
+      <p class="status" id="status">Not logged in</p>
+      <p class="message" id="message" role="alert" hidden></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="column">
+      <section class="card">
+        <h2>Log in</h2>
+        <form id="login-form">
+          <label>Username <input name="username" autocomplete="username" required></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+          <button>Log in</button>
+        </form>
+        <p class="note">Demo users: alice / alice123 and bob / bob123</p>
+        <details>
+          <summary>Try SQL injection</summary>
+          Use this as the username, with any password:
+          <code>alice' --</code>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Change email</h2>
+        <form id="email-form">
+          <label>New email <input name="email" type="email" required></label>
+          <button>Save email</button>
+        </form>
+        <details>
+          <summary>Why is this unsafe?</summary>
+          Only the cookie is checked, so another website can send this form for you (CSRF).
+        </details>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Comments</h2>
+      <form id="comment-form">
+        <label>Your comment <input name="text" required></label>
+        <button>Post comment</button>
+      </form>
+      <details>
+        <summary>Try stored XSS</summary>
+        Post this as a comment:
+        <code>&lt;img src=x onerror="alert(document.cookie)"&gt;</code>
+      </details>
+      <p class="note" id="comments-state">Loading comments...</p>
+      <ul id="comments"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
