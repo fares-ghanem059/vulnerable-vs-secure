@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vulnerable-vs-secure</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 45rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #999; padding: 0.4rem 0.6rem; text-align: left; }
+    .warning { border-left: 4px solid #b00020; padding-left: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>vulnerable-vs-secure</h1>
+  <p>The same FastAPI + SQLite app written twice: once with common web security
+     holes, once with the fixes. See <code>README.md</code> to run it.</p>
+  <p class="warning"><strong>Warning:</strong> the <code>vulnerable/</code> app
+     is for localhost only. Never deploy it.</p>
+
+  <h2>What it covers</h2>
+  <table>
+    <tr><th>Attack</th><th>Fix</th></tr>
+    <tr><td>SQL injection</td><td>Parameterized queries</td></tr>
+    <tr><td>Stored XSS</td><td>textContent and a Content Security Policy</td></tr>
+    <tr><td>CSRF</td><td>CSRF tokens and SameSite cookies</td></tr>
+    <tr><td>Stolen password database</td><td>bcrypt hashing</td></tr>
+    <tr><td>Forged session cookie</td><td>Signed, HttpOnly, expiring cookie</td></tr>
+    <tr><td>Password guessing</td><td>Login rate limit</td></tr>
+  </table>
+
+  <footer><p>&copy; 2026 &lt;YOUR NAME&gt;. Released under the MIT License.</p></footer>
+</body>
+</html>
