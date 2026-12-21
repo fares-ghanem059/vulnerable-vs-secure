@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SECURE demo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="theme-secure">
+  <header class="banner">
+    <div class="wrap">
+      <h1>
+        <!-- shield with a check mark icon (from Lucide) -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-8 9-4.500-1.500-8-4-8-9V5l8-3 8 3Z"/><path d="m9 12 2 2 4-4"/>
+        </svg>
+        SECURE demo
+      </h1>
+      <p>The same app with the holes fixed. Try the same attacks here.</p>
+      <p class="status" id="status">Not logged in</p>
+      <p class="message" id="message" role="alert" hidden></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="column">
+      <section class="card">
+        <h2>Log in</h2>
+        <form id="login-form">
+          <label>Username <input name="username" autocomplete="username" required></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+          <button>Log in</button>
+        </form>
+        <p class="note">Demo users: alice / alice123 and bob / bob123</p>
+        <details>
+          <summary>Try SQL injection</summary>
+          Use this as the username. It is treated as plain text:
+          <code>alice' --</code>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Change email</h2>
+        <form id="email-form">
+          <label>New email <input name="email" type="email" required></label>
+          <button>Save email</button>
+        </form>
+        <details>
+          <summary>Why is this safe?</summary>
+          The form also needs a secret CSRF token that other websites cannot read.
+        </details>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Comments</h2>
+      <form id="comment-form">
+        <label>Your comment <input name="text" maxlength="500" required></label>
+        <button>Post comment</button>
+      </form>
+      <details>
+        <summary>Try stored XSS</summary>
+        Post this as a comment. It shows up as text:
+        <code>&lt;img src=x onerror="alert(document.cookie)"&gt;</code>
+      </details>
+      <p class="note" id="comments-state">Loading comments...</p>
+      <ul id="comments"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

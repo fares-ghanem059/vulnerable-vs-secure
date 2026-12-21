@@ -1,0 +1,149 @@
+/* The same stylesheet is used by both apps. Only the theme class on <body>
+   differs: red for the vulnerable app, green for the secure one.
+   No inline styles or web fonts, so the secure app's CSP allows everything. */
+
+:root {
+  --background: #f5f6f8;
+  --surface: #ffffff;
+  --muted: #eef0f4;
+  --foreground: #171a21;
+  --soft: #525a6b;
+  --border: #d8dce5;
+  --field-border: #848c9d;
+}
+
+.theme-vulnerable { --accent: #b42318; --accent-text: #ffffff; --tint: #fdecea; }
+.theme-secure     { --accent: #067647; --accent-text: #ffffff; --tint: #e6f6ee; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #101217;
+    --surface: #181b22;
+    --muted: #21252e;
+    --foreground: #e9ebf0;
+    --soft: #a7aebd;
+    --border: #2e333e;
+    --field-border: #6b7385;
+  }
+  .theme-vulnerable { --accent: #f97066; --accent-text: #1a0a08; --tint: #2c1816; }
+  .theme-secure     { --accent: #47cd89; --accent-text: #05180f; --tint: #12271d; }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
+
+/* Top banner */
+.banner { background: var(--tint); border-bottom: 4px solid var(--accent); padding: 24px 0; }
+.banner h1 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.5rem; line-height: 1.2; }
+.banner p { margin: 8px 0 0; color: var(--soft); }
+.icon { width: 24px; height: 24px; flex: none; color: var(--accent); }
+
+.status {
+  display: inline-block;
+  margin: 16px 0 0;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.875rem;
+}
+
+.message {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--tint);
+}
+
+/* Layout: one column on phones, two on wider screens */
+main { display: grid; gap: 16px; padding-top: 24px; padding-bottom: 48px; }
+@media (min-width: 48rem) {
+  main { grid-template-columns: 1fr 1.25fr; align-items: start; }
+}
+.column { display: grid; gap: 16px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+.card h2 { margin: 0 0 16px; font-size: 1.125rem; }
+
+/* Forms */
+label { display: block; margin-bottom: 12px; font-size: 0.875rem; font-weight: 600; }
+input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 400;
+}
+button {
+  min-height: 44px;
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 150ms ease-out;
+}
+button:hover { filter: brightness(1.1); }
+button:disabled { opacity: 0.6; cursor: wait; }
+input:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* "Try the attack" boxes */
+details { margin-top: 16px; font-size: 0.875rem; color: var(--soft); }
+summary { cursor: pointer; font-weight: 600; }
+code {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--muted);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+  user-select: all; /* one click selects the whole payload */
+}
+
+/* Comments */
+#comments { list-style: none; margin: 16px 0 0; padding: 0; }
+#comments li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+#comments p { margin: 0; overflow-wrap: anywhere; }
+#comments li > div { min-width: 0; }
+#comments img { max-width: 100%; }
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.note { margin: 16px 0 0; color: var(--soft); font-size: 0.875rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
