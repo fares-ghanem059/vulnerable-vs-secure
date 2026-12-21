@@ -1,0 +1,11 @@
+# Needed to run the apps
+fastapi==0.168.3
+uvicorn==0.58.0
+python-multipart==0.0.37
+bcrypt==5.1.0
+itsdangerous==2.2.0
+
+# Needed to run the tests
+pytest==9.2.0
+httpx2==2.18.1
+playwright==1.66.1
