@@ -129,4 +129,13 @@ It shows the fixes above. It is still a teaching app, not production-ready:
 
 ## What I learned
 
-TODO: write this section in your own words.
+- **User input is data, never code.** SQL injection and stored XSS look different,
+  but they are the same mistake: text from a user is allowed to become a command.
+- **Small changes close big holes.** Using `?` in a query, or `textContent`
+  instead of `innerHTML`, is one line of code.
+- **The browser cannot be trusted alone.** Anyone can edit a cookie or send a
+  form from another site, so the server has to check the signature and the token.
+- **A fix needs a test.** Running the same attack on both versions shows that the
+  secure one really stops it.
+- **Secure does not mean finished.** The limits listed above are what I want to
+  work on next, starting with HTTPS and a shared login limit.
