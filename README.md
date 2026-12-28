@@ -8,6 +8,9 @@ change-email, so comparing the two folders shows exactly what each fix is.
 > purpose. Never deploy it, never expose it to a network, and never reuse its
 > code. It refuses non-localhost requests as a safety net, not as protection.
 
+**Live demo:** https://fares-ghanem059.github.io/vulnerable-vs-secure/
+(It repeats the attacks safely in the browser. The vulnerable app itself is never deployed.)
+
 ## Demo: the problems and the fixes
 
 ### SQL injection

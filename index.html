@@ -1,63 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vulnerable vs Secure | Web Security Demo</title>
-  <meta name="description" content="Portfolio project by FARES M. K. GHANEM: a FastAPI app built twice, once vulnerable and once hardened.">
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; margin: 0; background: #0f1419; color: #e8eaed; line-height: 1.6; }
-    header { padding: 48px 24px; text-align: center; background: linear-gradient(135deg, #1e7a46, #0f1419); }
-    header h1 { margin: 0 0 8px; font-size: 32px; }
-    header p { margin: 0; color: #b8c4bd; }
-    main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
-    h2 { margin-top: 40px; border-bottom: 1px solid #2a3340; padding-bottom: 8px; }
-    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-    .card { background: #1a222c; border-radius: 10px; padding: 16px; }
-    .card.bad { border-left: 4px solid #c0392b; }
-    .card.good { border-left: 4px solid #27ae60; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #2a3340; vertical-align: top; }
-    th { color: #8fd3a9; }
-    code { background: #0b0f14; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
-    .note { background: #2b1f12; border: 1px solid #6b4a1f; border-radius: 8px; padding: 12px 16px; margin-top: 24px; }
-    footer { text-align: center; padding: 24px; color: #7d8a96; font-size: 14px; border-top: 1px solid #2a3340; }
-    a { color: #8fd3a9; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vulnerable vs. Secure | Fares M. K. Ghanem</title>
+  <meta name="description" content="Try five common web attacks on two versions of the same app: one vulnerable, one secure. By Fares M. K. Ghanem.">
+  <link rel="stylesheet" href="demo/style.css">
+  <script src="demo/engine.js" defer></script>
+  <script src="demo/app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Vulnerable vs Secure</h1>
-    <p>A web security demo built with Python, FastAPI, SQLite, HTML, CSS and JavaScript</p>
+  <header class="wrap top">
+    <strong dir="ltr">Vulnerable vs. Secure</strong>
+    <a href="https://github.com/fares-ghanem059/vulnerable-vs-secure" data-t="code"></a>
+    <button type="button" id="language" data-t="other"></button>
   </header>
-
-  <main>
-    <h2>About the project</h2>
-    <p>The same small app is built twice. The first version is intentionally vulnerable so each attack can be shown on a local machine. The second version fixes every issue. The full source code and step by step write-up are on GitHub.</p>
-
-    <div class="grid">
-      <div class="card bad"><h3>Vulnerable version</h3><p>String-built SQL, unescaped HTML output, no CSRF protection, plain-text passwords, forgeable cookie.</p></div>
-      <div class="card good"><h3>Secure version</h3><p>Parameterized queries, safe DOM rendering, CSRF tokens, bcrypt hashing, signed HttpOnly cookies, CSP headers.</p></div>
-    </div>
-
-    <h2>Vulnerabilities and fixes</h2>
-    <table>
-      <thead><tr><th>Issue</th><th>What goes wrong</th><th>Fix</th></tr></thead>
-      <tbody>
-        <tr><td>SQL Injection</td><td>Login query is built by joining strings, so input changes the query logic.</td><td>Parameterized queries, input validation, generic errors.</td></tr>
-        <tr><td>Stored XSS</td><td>Comments are rendered with <code>innerHTML</code> and run as code in the browser.</td><td><code>textContent</code> rendering, length limits, Content-Security-Policy.</td></tr>
-        <tr><td>CSRF</td><td>A cross-site form can change a logged-in user's email.</td><td>Per-session CSRF token and <code>SameSite=Strict</code> cookie.</td></tr>
-        <tr><td>Weak password storage</td><td>Passwords are stored in plain text.</td><td>bcrypt hashing.</td></tr>
-        <tr><td>Weak session</td><td>The cookie is just the username and is readable by JavaScript.</td><td>Signed token, <code>HttpOnly</code>, <code>SameSite</code>, expiry.</td></tr>
-      </tbody>
-    </table>
-
-    <div class="note"><strong>Why there is no live demo:</strong> the vulnerable app is intentionally insecure, so it is only run on a local machine and is never deployed online. This page is a static showcase of the project.</div>
+  <main class="wrap">
+    <section class="hero">
+      <h1 data-t="title"></h1>
+      <div class="intro" data-t="intro"></div>
+      <div class="soft" data-t="safe"></div>
+    </section>
+    <section id="sql" aria-labelledby="sql-title">
+      <h2 id="sql-title" data-t="sqlT"></h2>
+      <p data-t="sqlP"></p>
+      <form id="sql-form" autocomplete="off">
+        <label><span data-t="user"></span><input id="sql-user" value="alice' --" maxlength="60" autocapitalize="none" spellcheck="false"></label>
+        <label><span data-t="pass"></span><input id="sql-pass" value="anything" maxlength="60" autocapitalize="none" spellcheck="false"></label>
+        <button class="run" data-t="run"></button>
+      </form>
+      <figure class="query"><figcaption data-t="sqlPreview"></figcaption><code id="sql-query"></code></figure>
+      <div class="pair">
+        <article class="app bad">
+          <h3 data-t="vuln"></h3>
+          <code>f&quot;... WHERE username = &#x27;{username}&#x27; AND password = &#x27;{password}&#x27;&quot;</code>
+          <div class="outcome" id="sql-v" role="status"></div>
+          <p data-t="sqlWhyV"></p>
+        </article>
+        <article class="app good">
+          <h3 data-t="secure"></h3>
+          <code>&quot;SELECT * FROM users WHERE username = ?&quot;, (username,)</code>
+          <div class="outcome" id="sql-s" role="status"></div>
+          <p data-t="sqlWhyS"></p>
+        </article>
+      </div>
+    </section>
+    <section id="xss" aria-labelledby="xss-title">
+      <h2 id="xss-title" data-t="xssT"></h2>
+      <p data-t="xssP"></p>
+      <form id="xss-form">
+        <label class="wide"><span data-t="comment"></span><textarea id="xss-text" rows="2" maxlength="500" autocapitalize="none" spellcheck="false">&lt;b&gt;Nice site!&lt;/b&gt; &lt;img src=x onerror="alert(document.cookie)"&gt;</textarea></label>
+        <button class="run" data-t="run"></button>
+      </form>
+      <div class="pair">
+        <article class="app bad">
+          <h3 data-t="vuln"></h3>
+          <code>item.innerHTML = comment.text</code>
+          <iframe id="xss-v" sandbox="allow-scripts" title="Vulnerable app comments"></iframe>
+          <p data-t="xssWhyV"></p>
+        </article>
+        <article class="app good">
+          <h3 data-t="secure"></h3>
+          <code>item.textContent = comment.text</code>
+          <div class="comment" id="xss-s"></div>
+          <p data-t="xssWhyS"></p>
+        </article>
+      </div>
+    </section>
+    <section id="csrf" aria-labelledby="csrf-title">
+      <h2 id="csrf-title" data-t="csrfT"></h2>
+      <p data-t="csrfP"></p>
+      <div class="actions"><button class="run" id="csrf-run" data-t="csrfRun"></button><button class="again" id="csrf-reset" data-t="reset"></button></div>
+      <div class="pair">
+        <article class="app bad">
+          <h3 data-t="vuln"></h3>
+          <code>user = current_user(request)</code>
+          <div class="fact"><span data-t="email"></span><span class="mono" id="csrf-mail-v"></span></div>
+          <div class="outcome" id="csrf-v" role="status"></div>
+          <p data-t="csrfWhyV"></p>
+        </article>
+        <article class="app good">
+          <h3 data-t="secure"></h3>
+          <code>check_csrf(session, csrf_token)</code>
+          <div class="fact"><span data-t="email"></span><span class="mono" id="csrf-mail-s"></span></div>
+          <div class="outcome" id="csrf-s" role="status"></div>
+          <p data-t="csrfWhyS"></p>
+        </article>
+      </div>
+    </section>
+    <section id="cookie" aria-labelledby="cookie-title">
+      <h2 id="cookie-title" data-t="cookieT"></h2>
+      <p data-t="cookieP"></p>
+      <form id="cookie-form" autocomplete="off">
+        <label><span data-t="become"></span><input id="cookie-name" value="bob" maxlength="30" autocapitalize="none" spellcheck="false"></label>
+        <button class="run" data-t="run"></button>
+      </form>
+      <div class="pair">
+        <article class="app bad">
+          <h3 data-t="vuln"></h3>
+          <code>username = request.cookies.get(COOKIE_NAME)</code>
+          <div class="fact"><span data-t="received"></span><span class="mono" id="cookie-value-v">–</span></div>
+          <div class="outcome" id="cookie-v" role="status"></div>
+          <p data-t="cookieWhyV"></p>
+        </article>
+        <article class="app good">
+          <h3 data-t="secure"></h3>
+          <code>signer.loads(cookie, max_age=SESSION_SECONDS)</code>
+          <div class="fact"><span data-t="received"></span><span class="mono" id="cookie-value-s">–</span></div>
+          <div class="outcome" id="cookie-s" role="status"></div>
+          <p data-t="cookieWhyS"></p>
+        </article>
+      </div>
+    </section>
+    <section id="guess" aria-labelledby="guess-title">
+      <h2 id="guess-title" data-t="guessT"></h2>
+      <p data-t="guessP"></p>
+      <div class="actions"><button class="run" id="guess-run" data-t="guessRun"></button><button class="again" id="guess-reset" data-t="reset"></button></div>
+      <div class="pair">
+        <article class="app bad">
+          <h3 data-t="vuln"></h3>
+          <code># no limit</code>
+          <ol class="codes" id="guess-log-v"></ol>
+          <div class="outcome" id="guess-v" role="status"></div>
+          <p data-t="guessWhyV"></p>
+        </article>
+        <article class="app good">
+          <h3 data-t="secure"></h3>
+          <code>RateLimiter(limit=5, window=60)</code>
+          <ol class="codes" id="guess-log-s"></ol>
+          <div class="outcome" id="guess-s" role="status"></div>
+          <p data-t="guessWhyS"></p>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2 data-t="aboutT"></h2>
+      <p data-t="aboutP"></p>
+    </section>
   </main>
-
-  <footer>
-    Prepared by FARES M. K. GHANEM &middot; Copyright &copy; 2026. Released under the MIT License.
+  <footer class="wrap">
+    <span data-t="by"></span>
+    <a href="https://fares-ghanem059.github.io/fares-portfolio/" data-t="portfolio"></a>
+    <a href="https://github.com/fares-ghanem059/vulnerable-vs-secure" data-t="code"></a>
   </footer>
 </body>
 </html>
